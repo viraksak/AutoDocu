@@ -13,7 +13,7 @@ A lightweight, plain-JavaScript Chrome bookmarklet for downloading **Studocu** a
 
 ## 1-Click Install
 
-1. Open the live installer page: **[https://viraksak.github.io/AutoDocu/](https://viraksak.github.io/AutoDocu/)** (or open [index.html](index.html) locally in Chrome).
+1. Open the live installer page: **[https://autostudocu.vercel.app/](https://autostudocu.vercel.app/)**
 2. Show your Chrome Bookmarks Bar (`Ctrl+Shift+B` on Windows/Linux, `Cmd+Shift+B` on macOS).
 3. **Drag the blue "Doc Downloader" button** onto your Bookmarks Bar (as shown in the animation above).
 
@@ -23,7 +23,7 @@ A lightweight, plain-JavaScript Chrome bookmarklet for downloading **Studocu** a
 
 ```text
 AutoDocu/
-├── index.html               # GitHub Pages 1-click drag-and-drop installer
+├── index.html               # 1-click drag-and-drop installer page
 ├── bookmarklet.js           # Full readable source (IIFE, zero dependencies)
 ├── bookmarklet-install.svg  # Visual install guide shown in README
 ├── README.md                # Documentation, manual bookmarklet URL, and troubleshooting
@@ -51,15 +51,6 @@ javascript:(function()%7B'use%20strict'%3Bvar%20ROOT_ID%3D'__sd_dl_root'%3Bvar%2
 1. Open any **Studocu** or **Scribd** document you are authorized to view.
 2. Click the **Doc Downloader** bookmark on your Bookmarks Bar.
 3. Click **Download Full PDF** (auto-scans all accessible pages and downloads `<Document Title>.pdf`) — or click **Use Studocu/Scribd Native Download (Original)** if your account has direct download permission.
-
----
-
-## Publish on GitHub Pages
-
-1. Push `index.html`, `bookmarklet.js`, `README.md`, and `LICENSE` to a public GitHub repository.
-2. Go to **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
-3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-4. Share [https://viraksak.github.io/AutoDocu/](https://viraksak.github.io/AutoDocu/) — users can install the bookmarklet with one drag.
 
 ---
 
