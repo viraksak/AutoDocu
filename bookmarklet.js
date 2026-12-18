@@ -336,10 +336,35 @@
         return;
       }
 
-      var maxDim = 3000;
-      var scale = Math.min(3.5, maxDim / Math.max(pw, ph));
+      var origW = parseFloat(pageEl.getAttribute('data-orig-width')) || pageEl.offsetWidth || pw;
+      var origH = parseFloat(pageEl.getAttribute('data-orig-height')) || pageEl.offsetHeight || ph;
+      if (origW < 20 || origH < 20) {
+        origW = pw;
+        origH = ph;
+      }
+
+      var imgs = Array.prototype.slice.call(pageEl.querySelectorAll('img[src]'));
+      var canvases = Array.prototype.slice.call(pageEl.querySelectorAll('canvas'));
+
+      var nativeScale = 1;
+      for (var n = 0; n < imgs.length; n++) {
+        var im = imgs[n];
+        if (im.complete && im.naturalWidth > 0 && im.naturalHeight > 0) {
+          var imRect = im.getBoundingClientRect();
+          if (imRect.width > pw * 0.5 || imRect.height > ph * 0.5) {
+            nativeScale = Math.max(nativeScale, im.naturalWidth / imRect.width, im.naturalHeight / imRect.height);
+          }
+        }
+      }
+
+      var maxDim = 4096;
+      var minOrigScale = Math.max(origW / pw, origH / ph);
+      var scale = Math.min(Math.max(3.5, nativeScale, minOrigScale * 2), maxDim / Math.max(pw, ph));
       var cw = Math.max(1, Math.round(pw * scale));
       var ch = Math.max(1, Math.round(ph * scale));
+
+      var ptWidth = Math.max(72, Math.min(14400, origW * 0.75));
+      var ptHeight = Math.max(72, Math.min(14400, (ch / cw) * ptWidth));
 
       var outCanvas = document.createElement('canvas');
       outCanvas.width = cw;
@@ -350,8 +375,6 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, cw, ch);
 
-      var imgs = Array.prototype.slice.call(pageEl.querySelectorAll('img[src]'));
-      var canvases = Array.prototype.slice.call(pageEl.querySelectorAll('canvas'));
       var corsBlocked = false;
       var drewAnything = false;
 
@@ -504,7 +527,7 @@
           outCanvas.height = 0;
           var bytes = dataUrlToUint8Array(url);
           if (bytes && bytes.length > 100) {
-            resolve({ bytes: bytes, width: cw, height: ch, corsBlocked: corsBlocked });
+            resolve({ bytes: bytes, width: cw, height: ch, ptWidth: ptWidth, ptHeight: ptHeight, corsBlocked: corsBlocked });
             return;
           }
         } catch (_) {
@@ -558,8 +581,8 @@
       var pg = pages[i];
       if (!pg || !pg.bytes || !pg.width || !pg.height) continue;
 
-      var pw = 595.28;
-      var ph = Math.max(200, Math.min(1200, (pg.height / pg.width) * pw));
+      var pw = (pg.ptWidth && pg.ptWidth >= 72) ? pg.ptWidth : Math.max(72, Math.min(14400, pg.width * 0.75));
+      var ph = (pg.ptHeight && pg.ptHeight >= 72) ? pg.ptHeight : Math.max(72, Math.min(14400, (pg.height / pg.width) * pw));
       var imgId = nextId++;
       var contentId = nextId++;
       var pageId = nextId++;
@@ -904,7 +927,7 @@
   } else {
     ui.setStatus('Document detected ✓ (' + initialPages.length + ' ' + (initialPages.length === 1 ? 'page' : 'pages') + ' found)', 'ok');
     ui.mainBtn.textContent = 'Download Full PDF';
-    ui.setMode('HD PDF (full-page scan: images + text)');
+    ui.setMode('HD PDF (original page size: images + text)');
     if (nativeBtn) {
       ui.setSecondary('Use ' + siteName + ' Native Download (Original)', function () {
         nativeBtn.click();

@@ -6,7 +6,7 @@
 A lightweight, plain-JavaScript Chrome bookmarklet for downloading **Studocu** and **Scribd** documents that you are already authorized to access.
 
 - **Zero dependencies** — pure vanilla JavaScript, no Chrome extension, no backend, no build step.
-- **HD Full-Format PDF** — auto-scrolls through accessible pages, composites background graphics/diagrams and positioned text at HD resolution (`3.5x`, up to `3000px`), and saves a valid PDF directly to your Downloads folder.
+- **HD Full-Format PDF** — auto-scrolls through accessible pages, composites background graphics/diagrams and positioned text at HD resolution (up to `4096px`, matching native image resolution and preserving original page dimensions), and saves a valid PDF directly to your Downloads folder.
 - **Authorized access only** — never bypasses authentication, paywalls, DRM, blur restrictions, or platform download limits.
 
 ---
